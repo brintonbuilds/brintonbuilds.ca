@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="200" height="200" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Monitor Outer -->
+  <rect x="8" y="14" width="48" height="32" rx="4" />
+  <!-- Monitor Inner Frame -->
+  <rect x="12" y="18" width="40" height="22" rx="2" />
+  <!-- Monitor Base/Stand -->
+  <path d="M 26 46 v 6 h 12 v -6" />
+  <rect x="22" y="52" width="20" height="4" rx="2" />
+  <line x1="30" y1="43" x2="34" y2="43" />
+  <!-- Scalloped Badge -->
+  <polygon points="32,21 35,23 39,22 40,26 44,28 42,32 44,36 40,38 39,42 35,41 32,43 29,41 25,42 24,38 20,36 22,32 20,28 24,26 25,22 29,23" />
+  <!-- Checkmark -->
+  <path d="M 28 31 l 3 3 l 5 -6" />
+</svg>

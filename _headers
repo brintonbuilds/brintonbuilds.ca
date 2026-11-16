@@ -1,0 +1,20 @@
+# Security headers for all pages
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Cache HTML short (always fresh)
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Cache images aggressively (long-lived assets)
+/assets/images/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/images/*.png
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="200" height="200" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Shield Outline -->
+  <path d="M 32 6 L 14 12 v 16 c 0 14 10 22 18 26 c 8 -4 18 -12 18 -26 V 12 Z" />
+  <!-- Scalloped Badge -->
+  <polygon points="32,16 35,18 39,17 40,21 44,23 42,27 44,31 40,33 39,37 35,36 32,38 29,36 25,37 24,33 20,31 22,27 20,23 24,21 25,17 29,18" />
+  <!-- Checkmark -->
+  <path d="M 27 26 l 4 4 l 6 -8" />
+  <!-- Left Ribbon -->
+  <path d="M 19 43 l -5 11 l 6 -4 l 7 5 l -2 -7" />
+  <!-- Right Ribbon -->
+  <path d="M 45 43 l 5 11 l -6 -4 l -7 5 l 2 -7" />
+</svg>

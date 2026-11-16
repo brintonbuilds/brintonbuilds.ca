@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="bg-[#0A0A0A]" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Brinton Builds | Production Hero</title>
+<!-- Google Fonts: DM Sans for editorial precision -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brinton-amber': '#E8622A',
+            'dark-bg': '#0A0A0A',
+            'charcoal': '#141414',
+          },
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+          letterSpacing: {
+            tightest: '-0.078em',
+            extreme: '0.4em',
+            cinematic: '0.25em'
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="animations">
+    @keyframes blurSharpReveal {
+      0% { filter: blur(20px); opacity: 0; transform: translateY(12px); }
+      100% { filter: blur(0); opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes resonancePressure {
+      0% { transform: scale(1); filter: brightness(1); }
+      40% { transform: scale(1.008); filter: brightness(1.1); }
+      100% { transform: scale(1); filter: brightness(1); }
+    }
+
+    @keyframes automotiveSweep {
+      0% { background-position: -150% 0; }
+      100% { background-position: 150% 0; }
+    }
+
+    @keyframes subtleFadeUp {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ambientBloom {
+      0% { opacity: 0.08; transform: translate(-45%, -55%) scale(1); }
+      100% { opacity: 0.15; transform: translate(-45%, -55%) scale(1.03); }
+    }
+
+    .reveal-h1 {
+      opacity: 0;
+      animation: blurSharpReveal 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+    }
+
+    .h2-motion-sequence {
+      opacity: 0;
+      animation: 
+        blurSharpReveal 1.4s cubic-bezier(0.19, 1, 0.22, 1) 0.5s forwards,
+        resonancePressure 0.7s cubic-bezier(0.45, 0, 0.55, 1) 2.0s forwards,
+        automotiveSweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) 2.6s forwards;
+    }
+
+    .amber-gradient-text {
+      background: linear-gradient(90deg, #E8622A 0%, #E8622A 45%, rgba(255, 157, 117, 0.4) 50%, #E8622A 55%, #E8622A 100%);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    .reveal-subtext {
+      opacity: 0;
+      animation: subtleFadeUp 1.2s cubic-bezier(0.19, 1, 0.22, 1) 4.0s forwards;
+    }
+
+    .reveal-ctas {
+      opacity: 0;
+      animation: subtleFadeUp 1.2s cubic-bezier(0.19, 1, 0.22, 1) 4.3s forwards;
+    }
+
+    .grain-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/baseFilter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .bloom-layer {
+      animation: ambientBloom 10s ease-out forwards;
+    }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  @keyframes eyebrowFade { 0% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: translateY(0); } } .reveal-eyebrow { opacity: 0; animation: eyebrowFade 1s cubic-bezier(0.19, 1, 0.22, 1) 0.1s forwards; }</style>
+</head>
+<body class="text-white overflow-hidden font-sans bg-dark-bg selection:bg-brinton-amber/30">
+<!-- Ambient Background Layered -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<div class="grain-overlay"></div>
+<!-- Atmospheric Vignette -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60"></div>
+<!-- Subtle Charcoal Depth & Bloom -->
+<div class="bloom-layer absolute top-[40%] left-[45%] -translate-x-1/2 -translate-y-1/2 w-[110vw] h-[110vw]">
+<div class="absolute inset-0 bg-charcoal rounded-full blur-[140px]"></div>
+</div>
+</div>
+<main class="relative min-h-screen w-full flex flex-col items-center justify-center px-6 z-10">
+<div class="w-full max-w-lg flex flex-col items-center text-center">
+<!-- Headline Stack: Architectural Precision -->
+<div class="space-y-1 mb-10"><div class="reveal-eyebrow flex items-center justify-center gap-4 mb-8">
+<div class="h-[1px] w-8 bg-brinton-amber/20"></div>
+<span class="text-brinton-amber text-[9px] font-bold uppercase tracking-[0.4em] whitespace-nowrap">
+    Websites Built For Contractors &amp; Trades
+  </span>
+<div class="h-[1px] w-8 bg-brinton-amber/20"></div>
+</div>
+<h1 class="reveal-h1 text-[9vw] sm:text-[4.5rem] font-[950] uppercase tracking-tightest leading-[0.85] text-white">
+        SET THE TONE.
+      </h1>
+<h2 class="h2-motion-sequence amber-gradient-text text-[9vw] sm:text-[4.5rem] font-[950] uppercase tracking-tightest leading-[0.85]">
+        WIN THE JOB.
+      </h2>
+</div>
+<!-- Supporting Narrative: Enhanced Readability -->
+<div class="reveal-subtext mb-14">
+<p class="text-white/50 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.35em]">
+        The Narrative is the Difference.
+      </p>
+</div>
+<!-- CTA Composition: Refined Rhythm -->
+<div class="reveal-ctas w-full flex flex-col items-center">
+<div class="flex flex-col sm:flex-row items-center gap-5 w-full max-w-xs sm:max-w-none justify-center">
+<!-- Primary CTA -->
+<button class="group bg-brinton-amber hover:bg-[#ff753d] transition-all duration-500 px-10 py-5 rounded-[1px] w-full sm:w-auto min-w-[240px] text-[10px] font-black uppercase tracking-[0.25em] flex items-center justify-center gap-3">
+          Reserve Your Build
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</button>
+<!-- Secondary CTA -->
+<button class="px-10 py-5 text-white/50 hover:text-white border border-white/5 hover:border-white/20 transition-all duration-500 rounded-[1px] w-full sm:w-auto min-w-[190px] text-[10px] font-black uppercase tracking-[0.25em] backdrop-blur-sm bg-white/[0.02]">
+          See the work
+        </button>
+</div>
+</div>
+</div>
+<!-- Meta Text: Still & Grounded -->
+<div class="absolute bottom-10 w-full px-6 flex justify-center items-center pointer-events-none">
+<div class="text-[8px] tracking-extreme text-white/10 uppercase font-black">
+      TRUST-FIRST CONTRACTOR PLATFORMS
+    </div>
+</div>
+</main>
+</body></html>

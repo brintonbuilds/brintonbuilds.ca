@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="200" height="200" fill="none" stroke="#737373" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Base Line -->
+  <line x1="8" y1="54" x2="56" y2="54" />
+  <!-- Bar 1 -->
+  <rect x="14" y="38" width="10" height="16" />
+  <!-- Bar 2 -->
+  <rect x="28" y="24" width="10" height="30" />
+  <!-- Bar 3 -->
+  <rect x="42" y="14" width="10" height="40" />
+  <!-- Star -->
+  <polygon points="33,2 35,7 40,7 36,10 38,15 33,12 28,15 30,10 26,7 31,7" />
+</svg>
