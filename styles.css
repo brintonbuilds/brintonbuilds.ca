@@ -11210,3 +11210,219 @@ footer.site-footer .footer-nav-link:focus-visible {
     padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   SELECTED WORK (#work)
+   One editorial index of projects, two equal columns. The cinematic
+   storytelling lives on each case study page, not here.
+   Scales by adding <li class="work-item"> — rows wrap two-up.
+   Media: 1600×1000 (16:10) captures of each live site's first view.
+═══════════════════════════════════════════════════════════════ */
+#work {
+  position: relative;
+  background: #080808;
+  color: var(--text-light-strong);
+  padding: clamp(72px, 8vw, 112px) 0 clamp(72px, 8vw, 112px);
+  overflow: hidden;
+  isolation: isolate;
+}
+#work > .container { max-width: 1400px; }
+#work::before {
+  /* one quiet amber glow, consistent with the dark homepage bands */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(52% 46% at 18% 0%, rgba(232, 98, 42, 0.07), transparent 70%);
+}
+
+/* ─── Header ─── */
+.work-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(24px, 3.2vw, 48px);
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.work-head .section-label { margin-bottom: clamp(14px, 1.6vw, 20px); }
+.work-title {
+  margin: 0;
+  font-size: clamp(44px, 4.9vw, 72px);
+  font-weight: 950;
+  line-height: 0.96;
+  letter-spacing: -0.066em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.work-title em {
+  font-style: normal;
+  color: var(--amber);
+}
+.work-intro {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: var(--body-leading);
+  color: var(--text-light);
+}
+
+/* ─── Grid ─── */
+.work-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* rows come from each item's subgrid; spacing between project rows is
+     the links' bottom padding, so every text line aligns across columns */
+  gap: 0 clamp(24px, 3.2vw, 48px);
+}
+.work-item,
+.work-card {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  row-gap: 0;
+}
+.work-card { grid-row: 1 / -1; }
+.work-item .work-links { padding-bottom: clamp(56px, 6vw, 88px); }
+@media (min-width: 761px) {
+  /* last row of the two-up grid */
+  .work-item:nth-last-child(-n+2):nth-child(odd) .work-links,
+  .work-item:nth-last-child(-n+2):nth-child(odd) ~ .work-item .work-links { padding-bottom: 0; }
+}
+
+/* ─── Media: the work, large and unframed ─── */
+.work-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--cta-radius);
+  background: #141414;
+  box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+}
+.work-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transform: scale(1.001);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-media::after {
+  /* hairline amber rule that draws in on hover/focus */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card:hover .work-media img { transform: scale(1.03); }
+.work-card:hover .work-media::after,
+.work-card:focus-within .work-media::after { transform: scaleX(1); }
+
+/* ─── Text: identical hierarchy for every project ─── */
+.work-client {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin: clamp(20px, 2vw, 28px) 0 clamp(12px, 1.2vw, 16px);
+  font-size: var(--eyebrow-size);
+  font-weight: var(--eyebrow-weight);
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.work-num { color: var(--amber); }
+.work-client-name { color: var(--text-light-strong); }
+.work-client-place {
+  flex-basis: 100%;
+  color: var(--text-light-muted);
+  letter-spacing: 0.16em;
+}
+.work-name {
+  margin: 0 0 clamp(12px, 1.2vw, 16px);
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.work-name span { display: block; }
+.work-name-dim { color: rgba(214, 206, 197, 0.56); }
+.work-name-win { color: var(--amber); }
+.work-line {
+  margin: 0 0 clamp(18px, 1.8vw, 24px);
+  max-width: 44ch;
+  font-size: var(--body-copy);
+  line-height: var(--body-leading);
+  color: var(--text-light);
+}
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 28px;
+}
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: var(--cta-font);
+  font-weight: 800;
+  letter-spacing: var(--cta-track);
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+}
+.work-link > span[aria-hidden] {
+  color: var(--amber);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-link:hover > span[aria-hidden] { transform: translateX(4px); }
+.work-link--muted { color: var(--text-light-muted); }
+.work-link--muted:hover { color: var(--text-light-strong); }
+.work-link--muted:hover > span[aria-hidden] { transform: translate(2px, -2px); }
+.work-link:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+@media (min-width: 1025px) {
+  .work-title { white-space: nowrap; }
+}
+
+/* ─── Tablet ─── */
+@media (max-width: 1024px) {
+  .work-name { font-size: clamp(22px, 2.9vw, 30px); }
+}
+
+/* ─── Mobile: stack ─── */
+@media (max-width: 760px) {
+  .work-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-item .work-links { padding-bottom: 56px; }
+  .work-item:last-child .work-links { padding-bottom: 0; }
+  .work-name { font-size: clamp(26px, 7.6vw, 34px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-media img,
+  .work-media::after,
+  .work-link > span[aria-hidden] { transition: none; }
+  .work-card:hover .work-media img { transform: none; }
+}

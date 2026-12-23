@@ -1495,6 +1495,19 @@ body.nav-open { overflow: hidden; }
 .footer-contact-label { font-size: 8.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.30); }
 .footer-contact-num { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; color: rgba(255,255,255,0.65); }
 
+/* ─── Next case study ─── */
+.cs-next { background: #0d0d0d; border-top: 1px solid rgba(255,255,255,0.06); }
+.cs-next a {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  max-width: var(--max-w); margin: 0 auto;
+  padding: clamp(32px, 4vw, 52px) var(--gutter);
+}
+.cs-next small { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(232,98,42,0.75); margin-bottom: 8px; }
+.cs-next strong { display: block; font-size: clamp(22px, 2.6vw, 36px); font-weight: 900; letter-spacing: -0.04em; text-transform: uppercase; color: rgba(255,255,255,0.86); line-height: 1; }
+.cs-next-arr { font-size: 26px; color: var(--amber); transition: transform 0.3s var(--ease-expo); }
+.cs-next a:hover .cs-next-arr { transform: translateX(6px); }
+.cs-next a:hover strong { color: var(--cream); }
+
 /* ═══════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════ */
@@ -1832,6 +1845,13 @@ body.nav-open { overflow: hidden; }
     </div>
   </div>
 </section>
+
+<nav aria-label="More work" class="cs-next">
+  <a href="smith-dobrowsky.html">
+    <span><small>Next case study</small><strong>Smith Dobrowsky Team — Beyond Listings</strong></span>
+    <span aria-hidden="true" class="cs-next-arr">→</span>
+  </a>
+</nav>
 
 </main>
 

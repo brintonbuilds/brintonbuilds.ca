@@ -98,7 +98,7 @@
   } catch (e) {}
 }());
 </script>
-<link rel="stylesheet" href="styles.css?v=2026-11-16-opening-note">
+<link rel="stylesheet" href="styles.css?v=2026-12-23-work">
 
 </head>
 <body>
@@ -142,7 +142,7 @@
 </a>
 <div class="nav-links" id="primary-menu">
 <a href="#difference">Hard Truth</a>
-<a href="#proof">Proof</a>
+<a href="#work">Work</a>
 <a href="#process">Process</a>
 <a href="#pricing">Pricing</a>
 </div>
@@ -187,7 +187,7 @@
   <span>Reserve Your Build</span>
   <span aria-hidden="true" class="btn-arr">→</span>
 </button>
-<a class="btn-ghost" href="#proof">See the Work →</a>
+<a class="btn-ghost" href="#work">See the Work →</a>
 </div>
 </div>
 <div class="hero-proof-marquee reveal-proof-marquee">
@@ -271,81 +271,55 @@
 </div>
 </section>
 <!-- ══════════════════════════════
-     PROOF
+     SELECTED WORK
+     One editorial index of projects. The full stories live on each case study page.
+     To add a project: copy one <li class="work-item">, swap the image (1600×1000, 16:10),
+     number, client line, two-line headline, statement and links.
 ══════════════════════════════ -->
-<section id="proof">
+<section id="work" class="work" aria-labelledby="work-title">
+  <div class="container">
 
-  <!-- Laptop screen mask: pure CSS positioning, transform matches photo perspective -->
-  <div class="laptop-screen-mask" aria-hidden="true">
-    <!-- BEFORE: original Arborize site — forgettable, undifferentiated -->
-    <div class="pf-screen-before">
-      <img src="assets/images/arborize-before.webp" alt="" width="1737" height="1037" loading="lazy" decoding="async"/>
-    </div>
-    <!-- AFTER: rebuilt Arborize site — slow scroll through the transformation -->
-    <div class="pf-screen-after">
-      <div class="pf-screen-reel">
-        <img src="assets/images/arborize-winning-work.webp" alt="" width="1769" height="6702" loading="lazy" decoding="async"/>
+    <header class="work-head">
+      <div class="work-head-title">
+        <div class="section-label reveal">Selected Work</div>
+        <h2 class="work-title reveal" id="work-title" data-delay="0.06">Recent <em>Builds.</em></h2>
       </div>
-    </div>
-    <div class="pf-screen-gloss" aria-hidden="true"></div>
-  </div>
+      <p class="work-intro reveal" data-delay="0.12">Real businesses with real expertise. Websites built to make it obvious.</p>
+    </header>
 
-  <div class="pf-inner">
+    <ol class="work-grid" role="list">
 
-    <!-- Restrained case-study story — the laptop remains the dominant visual -->
-    <div class="pf-story">
-      <div class="pf-story-head reveal">
-        <h2 class="proof-transform-title" aria-label="From overlooked to trusted">
-          <span class="proof-transform-hl proof-transform-hl--dim">From Overlooked</span>
-          <span class="proof-transform-hl proof-transform-hl--win">To Trusted</span>
-        </h2>
-      </div>
-
-      <p class="pf-client-caption reveal" data-delay="0.06">Arborize Ltd. <span aria-hidden="true">•</span> Alliston, Ontario</p>
-
-      <!-- Tablet: cinematic laptop composition — shown at 701px–1024px -->
-      <div class="pf-tablet-visual" aria-hidden="true">
-        <img src="assets/images/business-transformation-mobile-bg.png" alt="" width="1631" height="964" loading="lazy" decoding="async"/>
-        <div class="pf-tablet-screen-mask">
-          <div class="pf-screen-before">
-            <img src="assets/images/arborize-before.webp" alt="" width="1737" height="1037" loading="lazy" decoding="async"/>
+      <li class="work-item reveal" data-delay="0.08">
+        <article class="work-card" aria-labelledby="work-arborize">
+          <a class="work-media" href="arborize.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/work-arborize.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"/>
+          </a>
+          <p class="work-client"><span class="work-num" aria-hidden="true">01</span><span class="work-client-name">Arborize Ltd.</span><span class="work-client-place">Tree care · Alliston, Ontario</span></p>
+          <h3 class="work-name" id="work-arborize"><span class="work-name-dim">From Overlooked</span> <span class="work-name-win">To Trusted.</span></h3>
+          <p class="work-line">Great work wasn’t the problem. Being remembered was.</p>
+          <div class="work-links">
+            <a class="work-link" href="arborize.html">Read case study <span aria-hidden="true">→</span></a>
+            <a class="work-link work-link--muted" href="https://arborize.ca" rel="noopener" target="_blank">Live site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
           </div>
-          <div class="pf-screen-after">
-            <div class="pf-screen-reel">
-              <img src="assets/images/arborize-winning-work.webp" alt="" width="1769" height="6702" loading="lazy" decoding="async"/>
-            </div>
+        </article>
+      </li>
+
+      <li class="work-item reveal" data-delay="0.16">
+        <article class="work-card" aria-labelledby="work-sd">
+          <a class="work-media" href="smith-dobrowsky.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/sd-desktop-home.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"/>
+          </a>
+          <p class="work-client"><span class="work-num" aria-hidden="true">02</span><span class="work-client-name">Smith Dobrowsky Team</span><span class="work-client-place">Real estate · Burlington &amp; Hamilton, Ontario</span></p>
+          <h3 class="work-name" id="work-sd"><span class="work-name-dim">Beyond Listings.</span> <span class="work-name-win">Built for Authority.</span></h3>
+          <p class="work-line">Local expertise was never the problem. Getting it in front of people was.</p>
+          <div class="work-links">
+            <a class="work-link" href="smith-dobrowsky.html">Read case study <span aria-hidden="true">→</span></a>
+            <a class="work-link work-link--muted" href="https://yourrealpro.com" rel="noopener" target="_blank">Live site <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
           </div>
-        </div>
-      </div>
+        </article>
+      </li>
 
-      <!-- Mobile-only: cinematic laptop composition — shown at ≤700px -->
-      <div class="pf-mobile-laptop" aria-hidden="true">
-        <img src="assets/images/business-transformation-mobile-bg.png" alt="" width="1631" height="964" loading="lazy" decoding="async"/>
-        <div class="pf-mobile-screen-mask">
-          <div class="pf-screen-before">
-            <img src="assets/images/arborize-before.webp" alt="" width="1737" height="1037" loading="lazy" decoding="async"/>
-          </div>
-          <div class="pf-screen-after">
-            <div class="pf-screen-reel">
-              <img src="assets/images/arborize-winning-work.webp" alt="" width="1769" height="6702" loading="lazy" decoding="async"/>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="pf-chapter reveal" data-delay="0.10">
-        <div class="pf-statement">
-          <p class="pf-statement-primary">Great work wasn't the problem.<br/><em>Being remembered was.</em></p>
-          <p class="pf-statement-close">The redesign changed that.</p>
-        </div>
-
-        <div class="pf-links">
-          <a class="pf-link" href="arborize.html">Arborize case study <span aria-hidden="true">→</span></a>
-          <a class="pf-link pf-link--muted" href="https://arborize.ca" rel="noopener" target="_blank">Live site <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </div>
-
+    </ol>
   </div>
 </section>
 <!-- ══════════════════════════════
@@ -516,7 +490,7 @@
 <!-- Footer Action -->
 <div class="process-closer reveal">
 <a class="btn-primary" href="#pricing">See Pricing →</a>
-<a class="process-closer-link" href="#proof">See the Work →</a>
+<a class="process-closer-link" href="#work">See the Work →</a>
 </div>
 </div>
 </section>
@@ -726,7 +700,7 @@
 <p class="footer-copy">© 2026 Brinton Builds · Ontario, Canada</p>
 <nav aria-label="Footer navigation" class="footer-nav">
 <a class="footer-nav-link" href="#difference">Hard Truth</a>
-<a class="footer-nav-link" href="#proof">Proof</a>
+<a class="footer-nav-link" href="#work">Work</a>
 <a class="footer-nav-link" href="#process">Process</a>
 <a class="footer-nav-link" href="#pricing">Pricing</a>
 </nav>
@@ -799,60 +773,6 @@
     updateNav();
     window.addEventListener('scroll', updateNav, { passive: true });
   }
-
-  /* laptop-screen-mask is positioned entirely via CSS custom properties — no JS needed */
-
-  /* ─── PROOF PARALLAX: restrained desktop depth ─── */
-  (function () {
-    var proof = document.getElementById('proof');
-    if (!proof || !window.matchMedia) return;
-
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var desktop = window.matchMedia('(min-width: 901px)');
-    var ticking = false;
-
-    function clamp(value, min, max) {
-      return Math.min(max, Math.max(min, value));
-    }
-
-    function resetProofParallax() {
-      proof.style.setProperty('--proof-bg-y', '0px');
-      proof.style.setProperty('--proof-browser-y', '0px');
-    }
-
-    function updateProofParallax() {
-      ticking = false;
-
-      if (reduceMotion.matches || !desktop.matches) {
-        resetProofParallax();
-        return;
-      }
-
-      var rect = proof.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-
-      var viewportCenter = window.innerHeight / 2;
-      var sectionCenter = rect.top + rect.height / 2;
-      var delta = sectionCenter - viewportCenter;
-
-      proof.style.setProperty('--proof-bg-y', clamp(delta * -0.026, -18, 18).toFixed(2) + 'px');
-      proof.style.setProperty('--proof-browser-y', clamp(delta * 0.014, -10, 10).toFixed(2) + 'px');
-    }
-
-    function requestProofParallax() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(updateProofParallax);
-    }
-
-    requestProofParallax();
-    window.addEventListener('scroll', requestProofParallax, { passive: true });
-    window.addEventListener('resize', requestProofParallax, { passive: true });
-    if (reduceMotion.addEventListener) {
-      reduceMotion.addEventListener('change', requestProofParallax);
-      desktop.addEventListener('change', requestProofParallax);
-    }
-  }());
 
   /* ─── SCROLL REVEAL ─── */
   var revealItems = document.querySelectorAll('.reveal');
