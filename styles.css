@@ -6923,3 +6923,133 @@ footer.site-footer .footer-nav-link:focus-visible {
   .work-link:hover > span[aria-hidden],
   .work-link--muted:hover > span[aria-hidden] { transform: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   THE HARD TRUTH (#difference)
+   Off-white editorial band. Left: eyebrow, two-sentence headline
+   (ink, then amber) and supporting copy. Right: four principles on
+   hairline dividers; "No AI slop." leads with a heavier rule and
+   display-weight title. Section background and grid texture come
+   from the base #difference rules above.
+═══════════════════════════════════════════════════════════════ */
+#difference {
+  padding-top: clamp(88px, 8vw, 120px);
+  padding-bottom: clamp(88px, 8vw, 120px);
+}
+
+.ht-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(40px, 5.4vw, 96px);
+  align-items: start;
+}
+
+/* ─── Headline ─── */
+#difference .ht-title {
+  margin: 0;
+  font-size: clamp(40px, 4.15vw, 64px);
+  font-weight: 950;
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+  text-transform: uppercase;
+}
+.ht-sentence { display: block; }
+.ht-sentence + .ht-sentence { margin-top: 0.14em; }
+.ht-sentence--ink { color: var(--ink); }
+.ht-sentence--amber { color: var(--amber); }
+.ht-line { display: block; white-space: nowrap; }
+.ht-tail { display: inline; }
+
+/* ─── Supporting copy ─── */
+.ht-lead {
+  margin: clamp(24px, 2.4vw, 36px) 0 0;
+  max-width: 36ch;
+  padding-top: clamp(18px, 1.8vw, 24px);
+  border-top: 1px solid var(--rule-ink-strong);
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: rgba(10, 10, 10, 0.72);
+}
+.ht-lead strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ─── Principles ─── */
+.ht-principles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* optically align the first rule with the eyebrow */
+  padding-top: 4px;
+}
+.ht-principle {
+  padding: clamp(18px, 1.8vw, 24px) 0 clamp(20px, 2vw, 26px);
+  border-top: 1px solid var(--rule-ink-strong);
+}
+.ht-principle:last-child { border-bottom: 1px solid var(--rule-ink-strong); }
+.ht-principle-title {
+  margin: 0 0 6px;
+  font-size: clamp(19px, 1.5vw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.ht-principle-body {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.55;
+  color: rgba(10, 10, 10, 0.70);
+}
+/* the lead principle: heavier ink rule, display-weight title */
+.ht-principle--lead {
+  padding-top: clamp(20px, 2vw, 28px);
+  border-top: 2px solid var(--ink);
+}
+.ht-principle--lead .ht-principle-title {
+  margin-bottom: 8px;
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+.ht-principle--lead .ht-principle-body {
+  font-size: clamp(16px, 1.2vw, 17px);
+  color: rgba(10, 10, 10, 0.76);
+}
+
+/* Desktop: the supporting copy settles at the foot of the left column,
+   level with the last principle, so both columns carry equal weight */
+@media (min-width: 1025px) {
+  .ht-layout { align-items: stretch; }
+  .ht-intro { display: flex; flex-direction: column; }
+  #difference .ht-title { margin-bottom: clamp(32px, 3vw, 44px); }
+  .ht-lead { margin-top: auto; }
+}
+
+/* ─── Tablet: stack, headline grows into the full width ─── */
+@media (max-width: 1024px) {
+  .ht-layout { grid-template-columns: 1fr; gap: clamp(36px, 5vw, 56px); }
+  #difference .ht-title { font-size: clamp(40px, 7.2vw, 68px); }
+  .ht-lead { max-width: 44ch; }
+  .ht-principles { padding-top: 0; }
+}
+
+/* ─── Phones: "either." takes its own line so the type stays large ─── */
+@media (max-width: 600px) {
+  #difference {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  #difference .ht-title {
+    font-size: clamp(34px, 11vw, 46px);
+    letter-spacing: -0.055em;
+  }
+  .ht-tail { display: block; }
+  .ht-lead { font-size: 17px; }
+  .ht-principle--lead .ht-principle-title { font-size: clamp(28px, 8.4vw, 34px); }
+}
