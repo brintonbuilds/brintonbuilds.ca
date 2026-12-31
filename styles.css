@@ -7542,6 +7542,8 @@ footer.site-footer .footer-nav-link:focus-visible {
   .hx-sub { margin-top: 20px; font-size: 16px; }
   .hx-ctas { margin-top: 28px; gap: 8px 24px; }
   .hero.hx .hx-btn { width: 100%; justify-content: space-between; }
+  /* The screenshot is too much on a phone; copy and logos carry the hero. */
+  .hero.hx .hx-work { display: none; }
   .hx-shot {
     margin-inline: calc((var(--gutter) + clamp(20px, 2.8vw, 44px)) * -1);
     border-radius: 0;
