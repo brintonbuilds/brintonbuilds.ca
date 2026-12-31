@@ -6962,10 +6962,8 @@ footer.site-footer .footer-nav-link:focus-visible {
 
 /* ─── Supporting copy ─── */
 .ht-lead {
-  margin: clamp(24px, 2.4vw, 36px) 0 0;
+  margin: clamp(32px, 4vw, 56px) 0 0;
   max-width: 36ch;
-  padding-top: clamp(18px, 1.8vw, 24px);
-  border-top: 1px solid var(--rule-ink-strong);
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -7020,15 +7018,6 @@ footer.site-footer .footer-nav-link:focus-visible {
 .ht-principle--lead .ht-principle-body {
   font-size: clamp(16px, 1.2vw, 17px);
   color: rgba(10, 10, 10, 0.76);
-}
-
-/* Desktop: the supporting copy settles at the foot of the left column,
-   level with the last principle, so both columns carry equal weight */
-@media (min-width: 1025px) {
-  .ht-layout { align-items: stretch; }
-  .ht-intro { display: flex; flex-direction: column; }
-  #difference .ht-title { margin-bottom: clamp(32px, 3vw, 44px); }
-  .ht-lead { margin-top: auto; }
 }
 
 /* ─── Tablet: stack, headline grows into the full width ─── */
