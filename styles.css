@@ -7576,3 +7576,5 @@ footer.site-footer .footer-nav-link:focus-visible {
   .hx-caption-link > span[aria-hidden] { transition: none; }
   .hx-caption-link:hover > span[aria-hidden] { transform: none; }
 }
+/* hero supporting copy: two short statements, one per line */
+.hx-sub-line { display: block; }
