@@ -7042,3 +7042,315 @@ footer.site-footer .footer-nav-link:focus-visible {
   .ht-lead { font-size: 17px; }
   .ht-principle--lead .ht-principle-title { font-size: clamp(28px, 8.4vw, 34px); }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PRICING (#pricing)
+   Two website packages in equal editorial columns. Rows (eyebrow,
+   name, price, summary, "plus" line, features, CTA) share a subgrid
+   so headings, prices, lists and CTAs align across both columns.
+   Growth's only emphasis is an amber top rule and the solid CTA.
+   "Beyond the Build" sits below as a quieter tinted band.
+   Background + grid texture come from the base #pricing rules.
+═══════════════════════════════════════════════════════════════ */
+#pricing {
+  padding-top: clamp(88px, 8vw, 120px);
+  padding-bottom: clamp(88px, 8vw, 120px);
+}
+/* same content width as The Hard Truth */
+#pricing > .container {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  padding-inline: clamp(20px, 2.8vw, 44px);
+  margin-inline: auto;
+}
+
+/* ─── Header ─── */
+.pr-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  /* same gap as the packages, so the intro starts on Growth's left edge */
+  gap: clamp(20px, 3.2vw, 48px) clamp(32px, 4.4vw, 72px);
+  margin-bottom: clamp(48px, 5vw, 72px);
+}
+#pricing .pr-title {
+  margin: 0;
+  font-size: clamp(40px, 4.15vw, 64px);
+  font-weight: 950;
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+#pricing .pr-title em {
+  display: block;
+  font-style: normal;
+  color: var(--amber);
+}
+.pr-intro {
+  margin: 0;
+  max-width: 40ch;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: rgba(10, 10, 10, 0.72);
+}
+
+/* ─── Packages ─── */
+.pr-packages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto);
+  column-gap: clamp(32px, 4.4vw, 72px);
+}
+.pr-package {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  align-content: start;
+  padding-top: clamp(24px, 2.2vw, 32px);
+  border-top: 2px solid var(--ink);
+}
+.pr-package--growth { border-top-color: var(--amber); }
+.pr-eyebrow  { grid-row: 1; }
+.pr-name     { grid-row: 2; }
+.pr-price    { grid-row: 3; }
+.pr-summary  { grid-row: 4; }
+.pr-plus     { grid-row: 5; }
+.pr-features { grid-row: 6; }
+.pr-cta      { grid-row: 7; }
+
+.pr-eyebrow {
+  margin: 0 0 clamp(14px, 1.4vw, 18px);
+  font-size: var(--eyebrow-size);
+  font-weight: var(--eyebrow-weight);
+  letter-spacing: 0.24em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.66);
+}
+#pricing .pr-name {
+  margin: 0;
+  font-size: clamp(38px, 3.6vw, 54px);
+  font-weight: 950;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.pr-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: clamp(20px, 2vw, 28px) 0 0;
+  padding: clamp(16px, 1.6vw, 20px) 0;
+  border-top: 1px solid var(--rule-ink-strong);
+  border-bottom: 1px solid var(--rule-ink-strong);
+}
+.pr-from {
+  font-size: var(--eyebrow-size);
+  font-weight: var(--eyebrow-weight);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.66);
+}
+.pr-amount {
+  font-size: clamp(32px, 2.8vw, 42px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+}
+.pr-summary {
+  margin: clamp(18px, 1.8vw, 24px) 0 0;
+  max-width: 44ch;
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.55;
+  color: rgba(10, 10, 10, 0.76);
+}
+.pr-plus {
+  margin: clamp(20px, 2vw, 26px) 0 0;
+  font-size: clamp(15px, 1.1vw, 16px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pr-features {
+  list-style: none;
+  margin: clamp(18px, 1.8vw, 24px) 0 clamp(28px, 2.8vw, 40px);
+  padding: 0;
+  align-self: start;
+}
+.pr-features li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-ink);
+  font-size: clamp(15px, 1.1vw, 16px);
+  line-height: 1.45;
+  color: rgba(10, 10, 10, 0.82);
+}
+.pr-features li:first-child { border-top: 1px solid var(--rule-ink); }
+
+/* CTAs: same size and position in both columns */
+.pr-cta {
+  align-self: end;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 1px solid var(--ink);
+  border-radius: var(--cta-radius);
+  font-size: var(--cta-font);
+  font-weight: 800;
+  letter-spacing: var(--cta-track);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pr-cta:hover { background: var(--ink); color: var(--white); }
+.pr-cta--solid { background: var(--ink); color: var(--white); }
+.pr-cta--solid:hover { background: #262624; }
+.pr-cta:focus-visible,
+.pr-link:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+/* ─── Beyond the Build: quieter, tinted band ─── */
+.pr-ongoing {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-areas:
+    "intro list"
+    "foot  list";
+  column-gap: clamp(32px, 4.4vw, 72px);
+  row-gap: 20px;
+  margin-top: clamp(64px, 6vw, 96px);
+  padding: clamp(28px, 3vw, 44px);
+  background: rgba(10, 10, 10, 0.035);
+  border-top: 1px solid var(--rule-ink-strong);
+  border-radius: var(--cta-radius);
+}
+.pr-ongoing-intro { grid-area: intro; }
+.pr-ongoing-list  { grid-area: list; }
+.pr-ongoing-foot  { grid-area: foot; align-self: end; }
+#pricing .pr-ongoing-title {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 2.2vw, 32px);
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.pr-ongoing-lead {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 17px);
+  line-height: 1.5;
+  color: rgba(10, 10, 10, 0.76);
+}
+.pr-ongoing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 2.4vw, 40px);
+}
+.pr-ongoing-list li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-ink);
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(10, 10, 10, 0.82);
+}
+.pr-ongoing-list li:nth-child(-n+2) { border-top: 1px solid var(--rule-ink); }
+.pr-ongoing-note {
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(10, 10, 10, 0.76);
+}
+.pr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: var(--cta-font);
+  font-weight: 800;
+  letter-spacing: var(--cta-track);
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+.pr-link > span[aria-hidden] {
+  color: var(--amber);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pr-link:hover > span[aria-hidden] { transform: translateX(4px); }
+
+/* ─── Notes ─── */
+.pr-notes {
+  margin-top: clamp(24px, 2.4vw, 32px);
+}
+.pr-notes p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(10, 10, 10, 0.64);
+}
+
+/* Desktop: the band bleeds out by its own padding so its two columns
+   sit exactly on the package columns */
+@media (min-width: 1025px) {
+  .pr-ongoing {
+    --pr-pad: clamp(28px, 2.6vw, 40px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-inline: calc(var(--pr-pad) * -1);
+    padding: var(--pr-pad);
+  }
+}
+
+/* ─── Tablet ─── */
+@media (max-width: 1024px) {
+  .pr-head { grid-template-columns: 1fr; gap: 16px; }
+  .pr-ongoing {
+    grid-template-columns: 1fr;
+    grid-template-areas: "intro" "list" "foot";
+    row-gap: 24px;
+  }
+}
+
+/* ─── Mobile: packages stack ─── */
+@media (max-width: 760px) {
+  #pricing { padding-top: 72px; padding-bottom: 72px; }
+  .pr-packages {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 64px;
+  }
+  .pr-package {
+    grid-row: auto;
+    grid-template-rows: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pr-features,
+  .pr-cta { align-self: stretch; }
+  .pr-ongoing { margin-top: 64px; padding: 28px 20px; }
+  .pr-ongoing-list { grid-template-columns: 1fr; }
+  .pr-ongoing-list li:nth-child(2) { border-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-cta,
+  .pr-link > span[aria-hidden] { transition: none; }
+  .pr-link:hover > span[aria-hidden] { transform: none; }
+}

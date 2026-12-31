@@ -98,7 +98,7 @@
   } catch (e) {}
 }());
 </script>
-<link rel="stylesheet" href="styles.css?v=2026-12-31-hard-truth-2">
+<link rel="stylesheet" href="styles.css?v=2026-12-31-pricing">
 
 </head>
 <body>
@@ -509,70 +509,81 @@
 </section>
 <!-- ══════════════════════════════
      PRICING
+     Two website packages in equal editorial columns (rows align via
+     subgrid), then a subordinate "Beyond the Build" retainer band and
+     the pricing notes. Every CTA opens the contact modal
+     (data-contact-modal); tel: is the no-JS fallback.
 ══════════════════════════════ -->
-<section id="pricing">
+<section id="pricing" aria-labelledby="pr-title">
 <div class="container">
-<div class="pricing-intro reveal">
-<div class="section-label">Choose Your Build</div>
-<h2 class="pricing-h2">
-        Built to win<br/><em>better projects.</em>
-</h2>
-</div>
-<p class="pricing-qualifier reveal">Not every business needs the same build.</p>
-<div class="pricing-tiers reveal">
-<!-- Starter -->
-<div class="pricing-tier">
-<div aria-hidden="true" class="tier-flag-spacer"></div>
-<span class="tier-label">For businesses ready to build trust faster</span>
-<div class="tier-name">ESSENTIAL</div>
-<div class="tier-price">$3,500</div>
-<p class="tier-meta">Built for credibility.</p>
-<ul class="tier-features">
-<li><span aria-hidden="true" class="tier-check"></span>Look trustworthy before the first call</li>
-<li><span aria-hidden="true" class="tier-check"></span>Give homeowners confidence to reach out</li>
-<li><span aria-hidden="true" class="tier-check"></span>Make it easy to request a quote</li>
-<li><span aria-hidden="true" class="tier-check"></span>Launch with a clear professional presence</li>
-</ul>
-<a class="tier-cta tier-cta-ghost" data-contact-modal href="tel:+12892702760">RESERVE ESSENTIAL BUILD</a>
-</div>
-<!-- Growth (featured) -->
-<div class="pricing-tier tier-featured">
-<div class="tier-flag">Most Popular</div>
-<span class="tier-label accent">For established businesses</span>
-<div class="tier-name">GROWTH</div>
-<div class="tier-price">$5,500</div>
-<p class="tier-meta">Built for preference.</p>
-<ul class="tier-features">
-<li><span aria-hidden="true" class="tier-check"></span>Show homeowners why your work stands out</li>
-<li><span aria-hidden="true" class="tier-check"></span>Build proof around real projects and services</li>
-<li><span aria-hidden="true" class="tier-check"></span>Position your company as the safer choice</li>
-<li><span aria-hidden="true" class="tier-check"></span>Turn more visitors into better inquiries</li>
-</ul>
-<a class="tier-cta tier-cta-primary" data-contact-modal href="tel:+12892702760">RESERVE GROWTH BUILD</a>
-</div>
-<!-- Authority -->
-<div class="pricing-tier">
-<div aria-hidden="true" class="tier-flag-spacer"></div>
-<span class="tier-label">For companies building long-term market authority</span>
-<div class="tier-name">AUTHORITY</div>
-<div class="tier-price tier-price-custom">CUSTOM QUOTE</div>
-<p class="tier-meta">Built for market leadership.</p>
-<ul class="tier-features">
-<li><span aria-hidden="true" class="tier-check"></span>Position your company as the clear local leader</li>
-<li><span aria-hidden="true" class="tier-check"></span>Build trust across multiple services and locations</li>
-<li><span aria-hidden="true" class="tier-check"></span>Create a stronger premium perception online</li>
-<li><span aria-hidden="true" class="tier-check"></span>Support long-term growth with a scalable foundation</li>
-</ul>
-<a class="tier-cta tier-cta-ghost" data-contact-modal href="tel:+12892702760">RESERVE AUTHORITY BUILD</a>
-</div>
-</div>
-<div class="pricing-trust-strip reveal">
-<span>Built directly with Andrew</span>
-<span aria-hidden="true" class="trust-dot"></span>
-<span>Strategy, copy &amp; build included</span>
-<span aria-hidden="true" class="trust-dot"></span>
-<span>50% deposit secures your build window</span>
-</div>
+  <header class="pr-head">
+    <div>
+      <div class="section-label reveal">Pricing</div>
+      <h2 class="pr-title reveal" id="pr-title" data-delay="0.06">Websites built <em>with purpose.</em></h2>
+    </div>
+    <p class="pr-intro reveal" data-delay="0.12">Different businesses need different solutions. Every build starts with understanding yours.</p>
+  </header>
+
+  <div class="pr-packages">
+    <article class="pr-package reveal" aria-labelledby="pr-essential" data-delay="0.06">
+      <p class="pr-eyebrow">Built for credibility</p>
+      <h3 class="pr-name" id="pr-essential">Essential.</h3>
+      <p class="pr-price"><span class="pr-from">Starting at</span> <span class="pr-amount">$3,500</span></p>
+      <p class="pr-summary">A professional online presence that gives customers confidence in your business.</p>
+      <ul class="pr-features" role="list">
+        <li>Custom website design &amp; development</li>
+        <li>Content strategy &amp; copywriting</li>
+        <li>Foundational SEO</li>
+        <li>Google Business Profile setup</li>
+        <li>Google Analytics &amp; Search Console</li>
+        <li>Responsive design &amp; accessibility</li>
+        <li>Contact forms &amp; lead generation</li>
+      </ul>
+      <a class="pr-cta" data-contact-modal href="tel:+12892702760">Discuss your project<span class="sr-only">: Essential</span></a>
+    </article>
+
+    <article class="pr-package pr-package--growth reveal" aria-labelledby="pr-growth" data-delay="0.12">
+      <p class="pr-eyebrow">Built for competitive advantage</p>
+      <h3 class="pr-name" id="pr-growth">Growth.</h3>
+      <p class="pr-price"><span class="pr-from">Starting at</span> <span class="pr-amount">$5,500</span></p>
+      <p class="pr-summary">For established businesses looking to strengthen their visibility and compete for better customers.</p>
+      <p class="pr-plus">Everything in Essential, plus:</p>
+      <ul class="pr-features" role="list">
+        <li>Expanded website architecture</li>
+        <li>Advanced on-page SEO</li>
+        <li>Keyword &amp; content strategy</li>
+        <li>Location-targeted search optimization</li>
+        <li>AI search optimization</li>
+        <li>Advanced structured data</li>
+        <li>Google Business Profile optimization</li>
+        <li>Core Web Vitals optimization</li>
+      </ul>
+      <a class="pr-cta pr-cta--solid" data-contact-modal href="tel:+12892702760">Discuss your project<span class="sr-only">: Growth</span></a>
+    </article>
+  </div>
+
+  <div class="pr-ongoing reveal" aria-labelledby="pr-ongoing-title">
+    <div class="pr-ongoing-intro">
+      <h3 class="pr-ongoing-title" id="pr-ongoing-title">Beyond the build.</h3>
+      <p class="pr-ongoing-lead">Your website is live. Now what?</p>
+    </div>
+    <ul class="pr-ongoing-list" role="list">
+        <li>Website maintenance &amp; management</li>
+        <li>Google Business Profile management</li>
+        <li>Content updates &amp; new landing pages</li>
+        <li>Local SEO &amp; search visibility monitoring</li>
+        <li>Analytics &amp; performance reporting</li>
+    </ul>
+    <div class="pr-ongoing-foot">
+      <p class="pr-ongoing-note">Available through tailored monthly retainers.</p>
+      <a class="pr-link" data-contact-modal href="tel:+12892702760">Let’s talk<span class="sr-only"> about ongoing services</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="pr-notes reveal">
+    <p>All pricing in CAD. Final pricing is based on project scope. A 50% deposit secures your build window.</p>
+    <p>Google Business Profile services are subject to business eligibility.</p>
+  </div>
 </div>
 </section>
 <!-- ══════════════════════════════
