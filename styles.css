@@ -6660,16 +6660,22 @@ footer.site-footer .footer-nav-link:focus-visible {
 
 /* ═══════════════════════════════════════════════════════════════
    SELECTED WORK (#work)
-   One editorial index of projects, two equal columns. The cinematic
-   storytelling lives on each case study page, not here.
-   Scales by adding <li class="work-item"> — rows wrap two-up.
-   Media: 1600×1000 (16:10) captures of each live site's first view.
+   An editorial index of client work, two equal columns on desktop.
+   Each project reads as a case file: the live site first, then a
+   hairline caption (client · sector, location), the case headline,
+   one line of context and a quiet link to the full story.
+   Scales by adding <li class="work-item">; rows wrap two-up.
+   Media: 1600×1000 (16:10) captures of each live site's first view,
+   shown untouched — no filters, no scaling on hover.
 ═══════════════════════════════════════════════════════════════ */
 #work {
   position: relative;
   background: #080808;
   color: var(--text-light-strong);
-  padding: clamp(72px, 8vw, 112px) 0 clamp(72px, 8vw, 112px);
+  /* the floating nav (≈78px) sits over this padding when "Work" is clicked,
+     so the section lands flush and no light band shows behind the nav */
+  scroll-margin-top: 0;
+  padding: clamp(112px, 8.5vw, 128px) 0 clamp(80px, 8vw, 120px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -6690,7 +6696,7 @@ footer.site-footer .footer-nav-link:focus-visible {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
   gap: clamp(24px, 3.2vw, 48px);
-  margin-bottom: clamp(40px, 5vw, 64px);
+  margin-bottom: clamp(48px, 5.4vw, 80px);
 }
 .work-head .section-label { margin-bottom: clamp(14px, 1.6vw, 20px); }
 .work-title {
@@ -6716,14 +6722,16 @@ footer.site-footer .footer-nav-link:focus-visible {
 
 /* ─── Grid ─── */
 .work-grid {
+  --work-row-gap: clamp(72px, 7vw, 112px);
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* rows come from each item's subgrid; spacing between project rows is
-     the links' bottom padding, so every text line aligns across columns */
-  gap: 0 clamp(24px, 3.2vw, 48px);
+  /* rows come from each item's subgrid, so every caption, headline and
+     link lines up across the two columns; row spacing is the links'
+     bottom padding */
+  gap: 0 clamp(28px, 3.4vw, 56px);
 }
 .work-item,
 .work-card {
@@ -6734,14 +6742,14 @@ footer.site-footer .footer-nav-link:focus-visible {
   row-gap: 0;
 }
 .work-card { grid-row: 1 / -1; }
-.work-item .work-links { padding-bottom: clamp(56px, 6vw, 88px); }
-@media (min-width: 761px) {
+.work-item .work-links { padding-bottom: var(--work-row-gap); }
+@media (min-width: 901px) {
   /* last row of the two-up grid */
   .work-item:nth-last-child(-n+2):nth-child(odd) .work-links,
   .work-item:nth-last-child(-n+2):nth-child(odd) ~ .work-item .work-links { padding-bottom: 0; }
 }
 
-/* ─── Media: the work, large and unframed ─── */
+/* ─── Media: the work itself, unaltered ─── */
 .work-media {
   position: relative;
   display: block;
@@ -6749,7 +6757,8 @@ footer.site-footer .footer-nav-link:focus-visible {
   overflow: hidden;
   border-radius: var(--cta-radius);
   background: #141414;
-  box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 0 1px var(--rule), 0 32px 64px -36px rgba(0, 0, 0, 0.9);
+  transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .work-media img {
   display: block;
@@ -6757,11 +6766,9 @@ footer.site-footer .footer-nav-link:focus-visible {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transform: scale(1.001);
-  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .work-media::after {
-  /* hairline amber rule that draws in on hover/focus */
+  /* amber hairline that draws along the base on hover/focus */
   content: "";
   position: absolute;
   left: 0;
@@ -6773,58 +6780,65 @@ footer.site-footer .footer-nav-link:focus-visible {
   transform-origin: left;
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.work-card:hover .work-media img { transform: scale(1.03); }
+.work-card:hover .work-media { box-shadow: 0 0 0 1px var(--rule-strong), 0 32px 64px -36px rgba(0, 0, 0, 0.9); }
 .work-card:hover .work-media::after,
 .work-card:focus-within .work-media::after { transform: scaleX(1); }
 
-/* ─── Text: identical hierarchy for every project ─── */
+/* ─── Caption: client, then sector and location ─── */
 .work-client {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 14px;
-  margin: clamp(20px, 2vw, 28px) 0 clamp(12px, 1.2vw, 16px);
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin: clamp(20px, 1.8vw, 26px) 0 clamp(20px, 2vw, 28px);
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-strong);
   font-size: var(--eyebrow-size);
   font-weight: var(--eyebrow-weight);
   letter-spacing: 0.2em;
-  line-height: 1.4;
+  line-height: 1.5;
   text-transform: uppercase;
 }
-.work-num { color: var(--amber); }
 .work-client-name { color: var(--text-light-strong); }
 .work-client-place {
-  flex-basis: 100%;
-  color: var(--text-light-muted);
+  color: rgba(255, 255, 255, 0.58);
+  font-weight: 700;
   letter-spacing: 0.16em;
 }
+
+/* ─── Case headline + context ─── */
 .work-name {
-  margin: 0 0 clamp(12px, 1.2vw, 16px);
-  font-size: clamp(26px, 2.5vw, 38px);
+  margin: 0 0 clamp(14px, 1.3vw, 18px);
+  font-size: clamp(26px, 2.45vw, 38px);
   font-weight: 900;
-  line-height: 1;
+  line-height: 0.98;
   letter-spacing: -0.05em;
   text-transform: uppercase;
 }
 .work-name span { display: block; }
-.work-name-dim { color: rgba(214, 206, 197, 0.56); }
+.work-name-dim { color: rgba(242, 237, 230, 0.84); }
 .work-name-win { color: var(--amber); }
 .work-line {
-  margin: 0 0 clamp(18px, 1.8vw, 24px);
-  max-width: 44ch;
+  margin: 0 0 clamp(20px, 2vw, 28px);
+  max-width: 42ch;
   font-size: var(--body-copy);
   line-height: var(--body-leading);
   color: var(--text-light);
 }
+
+/* ─── Links: one quiet primary, one secondary ─── */
 .work-links {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 10px 28px;
+  gap: 4px 32px;
 }
 .work-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-height: 44px;
   font-size: var(--cta-font);
   font-weight: 800;
@@ -6833,13 +6847,30 @@ footer.site-footer .footer-nav-link:focus-visible {
   color: var(--white);
   text-decoration: none;
 }
+.work-link::after {
+  /* underline that draws in on hover/focus */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-link:hover::after,
+.work-link:focus-visible::after { transform: scaleX(1); }
 .work-link > span[aria-hidden] {
   color: var(--amber);
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .work-link:hover > span[aria-hidden] { transform: translateX(4px); }
-.work-link--muted { color: var(--text-light-muted); }
+.work-link--muted { color: rgba(255, 255, 255, 0.64); }
 .work-link--muted:hover { color: var(--text-light-strong); }
+.work-link--muted > span[aria-hidden] { color: inherit; }
 .work-link--muted:hover > span[aria-hidden] { transform: translate(2px, -2px); }
 .work-link:focus-visible {
   outline: 2px solid var(--amber);
@@ -6850,26 +6881,45 @@ footer.site-footer .footer-nav-link:focus-visible {
   .work-title { white-space: nowrap; }
 }
 
-/* ─── Tablet ─── */
-@media (max-width: 1024px) {
-  .work-name { font-size: clamp(22px, 2.9vw, 30px); }
+/* ─── Small laptop / landscape tablet ─── */
+@media (max-width: 1100px) {
+  .work-name { font-size: clamp(24px, 2.8vw, 32px); }
+  .work-client { flex-direction: column; justify-content: flex-start; }
 }
 
-/* ─── Mobile: stack ─── */
-@media (max-width: 760px) {
+/* ─── Tablet + mobile: one project per row, screenshots at full width ─── */
+@media (max-width: 900px) {
   .work-head {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .work-grid { grid-template-columns: 1fr; }
-  .work-item .work-links { padding-bottom: 56px; }
+  .work-grid {
+    --work-row-gap: clamp(64px, 10vw, 88px);
+    grid-template-columns: 1fr;
+  }
   .work-item:last-child .work-links { padding-bottom: 0; }
-  .work-name { font-size: clamp(26px, 7.6vw, 34px); }
+  .work-client { flex-direction: row; justify-content: space-between; }
+  .work-name { font-size: clamp(28px, 5.2vw, 40px); }
+  .work-line { max-width: 46ch; }
+}
+
+@media (max-width: 600px) {
+  /* screenshots run edge to edge so the work is legible on a phone */
+  .work-media {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+    box-shadow: 0 1px 0 var(--rule), 0 -1px 0 var(--rule);
+  }
+  .work-card:hover .work-media { box-shadow: 0 1px 0 var(--rule), 0 -1px 0 var(--rule); }
+  .work-client { flex-direction: column; gap: 2px; }
+  .work-name { font-size: clamp(28px, 8.2vw, 36px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-media img,
+  .work-media,
   .work-media::after,
+  .work-link::after,
   .work-link > span[aria-hidden] { transition: none; }
-  .work-card:hover .work-media img { transform: none; }
+  .work-link:hover > span[aria-hidden],
+  .work-link--muted:hover > span[aria-hidden] { transform: none; }
 }
