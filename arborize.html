@@ -245,28 +245,32 @@ body.nav-open { overflow: hidden; }
   z-index: 2;
 }
 
-.cs-hero-client {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding: 7px 16px 7px 10px;
-  background: rgba(232,98,42,0.10);
-  border: 1px solid rgba(232,98,42,0.22);
-  border-radius: 999px;
-}
-.cs-hero-client-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--amber);
-  flex-shrink: 0;
-}
-.cs-hero-client-text {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
+
+
+/* Client eyebrow — same treatment as the homepage hero eyebrow (.hx-eyebrow):
+   short amber rule, small uppercase letter-spaced type, no container. */
+.bb-eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 28px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: var(--amber);
+  color: rgba(255, 255, 255, 0.78);
+}
+.bb-eyebrow::before {
+  content: "";
+  flex: 0 0 28px;
+  height: 1px;
+  margin-top: 0.75em;
+  background: var(--amber);
+}
+@media (max-width: 600px) {
+  .bb-eyebrow { gap: 10px; font-size: 10px; letter-spacing: 0.15em; }
+  .bb-eyebrow::before { flex-basis: 16px; }
 }
 
 .cs-hero-h1 {
@@ -1603,10 +1607,7 @@ body.nav-open { overflow: hidden; }
   <div class="cs-hero">
     <!-- Left -->
     <div class="cs-hero-left">
-      <div class="cs-hero-client reveal">
-        <span class="cs-hero-client-dot"></span>
-        <span class="cs-hero-client-text">Client: Arborize Ltd. · Simcoe County, ON · ISA Certified Arborists</span>
-      </div>
+      <p class="bb-eyebrow reveal">Arborize Ltd. · Simcoe County, ON · ISA Certified Arborists</p>
       <h1 class="cs-hero-h1 reveal" data-delay="0.08">
         They Had the<br/>
         Credentials.<br/>

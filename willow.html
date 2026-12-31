@@ -208,13 +208,34 @@ body.nav-open { overflow: hidden; }
   max-width: var(--max-w); margin: 0 auto;
   position: relative; z-index: 2;
 }
-.wl-hero-left { position: relative; z-index: 2; }
-.wl-client-tag {
-  display: inline-flex; align-items: center; gap: 10px;
-  margin-bottom: 32px;
+
+/* Client eyebrow — same treatment as the homepage hero eyebrow (.hx-eyebrow):
+   short amber rule, small uppercase letter-spaced type, no container. */
+.bb-eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 32px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
 }
-.wl-client-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
-.wl-client-tag-text { font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.40); }
+.bb-eyebrow::before {
+  content: "";
+  flex: 0 0 28px;
+  height: 1px;
+  margin-top: 0.75em;
+  background: var(--amber);
+}
+@media (max-width: 600px) {
+  .bb-eyebrow { gap: 10px; font-size: 10px; letter-spacing: 0.15em; }
+  .bb-eyebrow::before { flex-basis: 16px; }
+}
+
+.wl-hero-left { position: relative; z-index: 2; }
 
 .wl-hero-h1 {
   font-size: clamp(38px, 4.8vw, 66px);
@@ -648,10 +669,7 @@ body.nav-open { overflow: hidden; }
   <div class="wl-hero">
 
     <div class="wl-hero-left">
-      <div class="wl-client-tag reveal">
-        <span class="wl-client-tag-dot"></span>
-        <span class="wl-client-tag-text">Willow Road Barbershop · Guelph, ON</span>
-      </div>
+      <p class="bb-eyebrow reveal">Willow Road Barbershop · Guelph, ON</p>
       <h1 class="wl-hero-h1 reveal" data-delay="0.08">
         He Was Open<br/>
         For Business.<br/>

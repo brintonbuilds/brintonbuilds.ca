@@ -489,6 +489,33 @@ body { overflow-x: clip; }
 /* ═══════════════════════════════════════════════════
    S1 — HERO
    ═══════════════════════════════════════════════════ */
+
+/* Client eyebrow — same treatment as the homepage hero eyebrow (.hx-eyebrow):
+   short amber rule, small uppercase letter-spaced type, no container. */
+.bb-eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0 0 30px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+.bb-eyebrow::before {
+  content: "";
+  flex: 0 0 28px;
+  height: 1px;
+  margin-top: 0.75em;
+  background: var(--amber);
+}
+@media (max-width: 600px) {
+  .bb-eyebrow { gap: 10px; font-size: 10px; letter-spacing: 0.15em; }
+  .bb-eyebrow::before { flex-basis: 16px; }
+}
+
 .es-hero {
   position: relative;
   overflow: hidden;
@@ -505,15 +532,6 @@ body { overflow-x: clip; }
   padding-top: calc(var(--nav-gap) + var(--nav-h) + 72px);
   padding-bottom: clamp(88px, 9vw, 130px);
 }
-.es-client {
-  display: inline-flex; align-items: center; gap: 10px;
-  margin-bottom: 30px; padding: 7px 16px 7px 10px;
-  background: rgba(232,98,42,0.10);
-  border: 1px solid rgba(232,98,42,0.22);
-  border-radius: 999px;
-}
-.es-client-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); flex-shrink: 0; }
-.es-client-text { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
 .es-hero-h1 {
   font-family: var(--ff-display);
   font-size: clamp(34px, 3.75vw, 56px);
@@ -905,9 +923,6 @@ body { overflow-x: clip; }
 }
 
 @media (max-width: 600px) {
-  .es-client { border-radius: 14px; align-items: flex-start; }
-  .es-client-dot { margin-top: 4px; }
-  .es-client-text { letter-spacing: 0.14em; font-size: 9px; line-height: 1.5; }
   .es-hero-visual { padding-bottom: 18%; padding-right: 10%; }
   .es-hero-visual .es-phone { width: 31%; padding: 4px; border-radius: 16px; }
   .es-hero-visual .es-phone-screen { border-radius: 12px; }
@@ -958,10 +973,7 @@ body { overflow-x: clip; }
 <section class="es-hero" aria-labelledby="es-hero-title">
   <div class="es-wrap es-hero-grid">
     <div class="es-hero-copy">
-      <div class="es-client reveal">
-        <span aria-hidden="true" class="es-client-dot"></span>
-        <span class="es-client-text">Client: Eco Stone · Burlington &amp; the GTA</span>
-      </div>
+      <p class="bb-eyebrow reveal">Eco Stone · Burlington &amp; the GTA</p>
       <h1 class="es-hero-h1 reveal" data-delay="0.08" id="es-hero-title">
         <span class="dim">Most stone shops show countertops.</span>
         <em>We built a showroom.</em>
